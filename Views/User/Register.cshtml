@@ -1,0 +1,105 @@
+@model KnowledgeBase.Web.Models.UserRegisterViewModel
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1e1e2f;
+            font-family: Arial, sans-serif;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 360px;
+            padding: 30px;
+            background: #1a1a28;
+            border-radius: 10px;
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #6c7cff;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .link {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: #6c7cff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-box">
+    <h1>Регистрация</h1>
+
+    <form asp-action="Register" method="post">
+        <div class="field">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email">
+        </div>
+
+        <div class="field">
+            <label asp-for="UserName">Никнейм</label>
+            <input asp-for="UserName">
+        </div>
+
+        <div class="field">
+            <label asp-for="PasswordHash">Пароль</label>
+            <input asp-for="PasswordHash" type="password">
+        </div>
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <div class="link">
+        Уже есть аккаунт? <a asp-action="Login">Войти</a>
+    </div>
+</div>
+
+</body>
+</html>

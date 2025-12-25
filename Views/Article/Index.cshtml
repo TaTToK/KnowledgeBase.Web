@@ -1,0 +1,146 @@
+@model IEnumerable<KnowledgeBase.Web.Models.ArticleViewModel>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статьи</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #1e1e2f;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .article-card {
+            background: #1a1a28;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .article-card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .article-card p {
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .article-card a {
+            align-self: flex-start;
+            padding: 8px 14px;
+            background: #6c7cff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .article-card a:hover {
+            background: #5a68e0;
+        }
+
+        /* простая шапка */
+        .header {
+            background: #1a1a28;
+            padding: 14px 20px;
+        }
+
+        .header-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .nav a {
+            margin-left: 16px;
+            color: #6c7cff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">KnowledgeBase</div>
+        <nav class="nav">
+            <a asp-action="Logout">Выйти</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <h1>Все статьи</h1>
+
+    <div class="articles">
+
+        <!-- Статья -->
+        <div class="article-card">
+            <h2>Название статьи</h2>
+            <p>
+                Краткое описание статьи. Здесь будет небольшой превью-текст,
+                чтобы понять, о чём материал.
+            </p>
+            <a href="#">Открыть</a>
+        </div>
+
+        <div class="article-card">
+            <h2>Ещё одна статья</h2>
+            <p>
+                Пример описания статьи. В Razor это легко заменится на данные из модели.
+            </p>
+            <a href="#">Открыть</a>
+        </div>
+
+        <div class="article-card">
+            <h2>Третья статья</h2>
+            <p>
+                Любой текст. Ограничений по длине нет — карточка растянется.
+            </p>
+            <a href="#">Открыть</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
